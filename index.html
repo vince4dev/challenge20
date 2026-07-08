@@ -1,85 +1,189 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Body Mass Index Calculator</title>
-</head>
-<body>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
 
-  Body Mass Index Calculator
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="./assets/css/style.css" />
 
-  Better understand your weight in relation to your height using our 
-  body mass index (BM) calculator. While BMI is not the sole determinant 
-  of a healthy weight, it offers a valuable starting point to evaluate 
-  your overall health and well-being.
+    <!-- Javascript -->
+    <script src="./assets/js/script.js" defer></script>
 
-  Enter your details below
+    <title>Frontend Mentor | Body Mass Index Calculator</title>
+  </head>
 
-  Metric
-  Imperial
+  <body>
+    <header class="container">
+      <section class="hero">
+        <!-- Logo -->
+        <img class="logo" src="./assets/images/logo.svg" alt="logo" />
 
-  Height
-  Weight
+        <div class="hero__text-wrapper">
+          <!-- Title / Description -->
+          <div class="hero__text">
+            <h1 class="hero__title">
+              Body Mass <br />
+              Index Calculator
+            </h1>
+            <p class="hero__description">
+              Better understand your weight in relation to your height using our
+              body mass index (BM) calculator. While BMI is not the sole
+              determinant of a healthy weight, it offers a valuable starting
+              point to evaluate your overall health and well-being.
+            </p>
+          </div>
 
-  Your BMI is...
+          <!-- Calculs BMI -->
+          <div class="hero__calcul">
+            <!-- Form  -->
+            <form action="">
+              <!-- Title -->
+              <h2 class="hero__calcul-title">Enter your details below</h2>
+              <!-- Radio Metric/Imperial -->
+              <fieldset class="fieldset__group">
+                <legend>choose the unit of measurement</legend>
+                <div class="choices">
+                  <div class="choice">
+                    <label class="choice__custom">
+                      <input
+                        type="radio"
+                        class="choice__input"
+                        name="unit"
+                        id="unit-metric"
+                        value="metric"
+                        checked
+                      />
+                      <span class="choice__label"></span>
+                      Metric
+                    </label>
+                  </div>
+                  <div class="choice">
+                    <label class="choice__custom">
+                      <input
+                        type="radio"
+                        class="choice__input"
+                        name="unit"
+                        id="unit-imperial"
+                        value="imperiable"
+                      />
+                      <span class="choice__label"></span>
+                      Imperiable
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
 
-  <!-- add score -->
+              <!-- Height / Weight Metric -->
+              <section class="metric">
+                <div class="form__group">
+                  <label for="height">Height</label>
+                  <div class="input__item">
+                    <input
+                      type="number"
+                      name="height"
+                      id="height"
+                      placeholder="0"
+                    />
+                    <span>cm</span>
+                  </div>
+                </div>
+                <div class="form__group">
+                  <label for="weight">Weight</label>
+                  <div class="input__item">
+                    <input
+                      type="number"
+                      name="weight"
+                      id="weight"
+                      placeholder="0"
+                    />
+                    <span>kg</span>
+                  </div>
+                </div>
+              </section>
 
-  Your BMI suggests you're <!-- add classification -->. 
-  Your ideal weight is between <!-- add range -->.
+              <!-- Height / Weight Imperial -->
+              <section class="imperial">
+                <div class="form__group">
+                  <label for="height">Height</label>
+                  <div class="imperial__height">
+                    <div class="input__item imp">
+                      <input
+                        type="number"
+                        name="ft"
+                        id="height-ft"
+                        placeholder="0"
+                      />
+                      <span>ft</span>
+                    </div>
+                    <div class="input__item imp">
+                      <input
+                        type="number"
+                        name="in"
+                        id="height-in"
+                        placeholder="0"
+                      />
+                      <span>in</span>
+                    </div>
+                  </div>
+                </div>
 
-  What your BMI result means
+                <div class="form__group">
+                  <label for="weight">Weight</label>
+                  <div class="imperial__weight">
+                    <div class="input__item imp">
+                      <input
+                        type="number"
+                        name="st"
+                        id="weight-st"
+                        placeholder="0"
+                      />
+                      <span>st</span>
+                    </div>
 
-  A BMI range of 18.5 to 24.9 is considered a 'healthy weight.' Maintaining a 
-  healthy weight may lower your chances of experiencing health issues later on, 
-  such as obesity and type 2 diabetes. Aim for a nutritious diet with reduced 
-  fat and sugar content, incorporating ample fruits and vegetables. Additionally, 
-  strive for regular physical activity, ideally about 30 minutes daily for 
-  five days a week.
+                    <div class="input__item imp">
+                      <input
+                        type="number"
+                        name="lbs"
+                        id="weight-lbs"
+                        placeholder="0"
+                      />
+                      <span>lbs</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
 
-  Healthy eating
-  Healthy eating promotes weight control, disease prevention, better digestion, 
-  immunity, mental clarity, and mood.
+              <!-- BMI Result -->
+              <div class="bmi__container">
+                <div>
+                  <p class="bmi__title">Welcome!</p>
+                  <!-- <p class="bmi__value"></p> -->
+                </div>
+                <div class="bmi__description">
+                  <p>
+                    Enter your height and weight and you'll see your BMI result
+                    here
+                  </p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </header>
 
-  Regular exercise
-  Exercise improves fitness, aids weight control, elevates mood, and reduces disease 
-  risk, fostering wellness and longevity.
-
-  Adequate sleep
-  Sleep enhances mental clarity, emotional stability, and physical wellness, promoting 
-  overall restoration and rejuvenation.
-
-  Limitations of BMI
-
-  Although BMI is often a practical indicator of healthy weight, it is not suited for 
-  every person. Specific groups should carefully consider their BMI outcomes, and in 
-  certain cases, the measurement may not be beneficial to use.
-
-  Gender
-  The development and body fat composition of girls and boys vary with age. Consequently, 
-  a child's age and gender are considered when evaluating their BMI.
-
-  Age
-  In aging individuals, increased body fat and muscle loss may cause BMI to underestimate 
-  body fat content.
-
-  Muscle
-  BMI may misclassify muscular individuals as overweight or obese, as it doesn't 
-  differentiate muscle from fat.
-
-  Pregnancy
-  Expectant mothers experience weight gain due to their growing baby. Maintaining a 
-  healthy pre-pregnancy BMI is advisable to minimise health risks for both mother 
-  and child.
-
-  Race
-  Certain health concerns may affect individuals of some Black and Asian origins at 
-  lower BMIs than others. To learn more, it is advised to discuss this with your 
-  GP or practice nurse.
-
-</body>
+    <main class="container">
+      <zone class="results"></zone>
+      <zone class="tips"></zone>
+      <zone class="bmi"></zone>
+    </main>
+  </body>
 </html>
