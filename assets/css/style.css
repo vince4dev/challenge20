@@ -82,10 +82,6 @@
 }
 
 /* *========================================
-      * TOOLS *
-*======================================== */
-
-/* *========================================
       * RESET / BASE *
 *======================================== */
 /* RESET -------------------------------- */
@@ -151,7 +147,7 @@ input[type="number"] {
 }
 
 /* BASE -------------------------------- */
-Body {
+body {
   font-family: var(--ff-base);
   font-size: var(--fs-16);
   font-weight: var(--fw-regular);
@@ -173,7 +169,7 @@ Body {
   padding: 2rem 1.5rem 4rem;
   display: grid;
   place-items: center;
-  gap: 2rem;
+  gap: var(--spacing-400);
 }
 
 /* Fond dégradé */
@@ -192,7 +188,7 @@ Body {
 .hero__text-wrapper {
   display: grid;
   place-items: center;
-  gap: 2rem;
+  gap: var(--spacing-400);
 }
 
 /* Logo */
@@ -205,7 +201,7 @@ Body {
 .hero__text {
   text-align: center;
   display: grid;
-  gap: 1.5rem;
+  gap: var(--spacing-300);
 }
 
 .hero__title {
@@ -235,7 +231,7 @@ Body {
 
 .hero__calcul form {
   display: grid;
-  gap: 1.5rem;
+  gap: var(--spacing-300);
 }
 
 /* Radio Metric/Imperial */
@@ -246,7 +242,7 @@ fieldset {
 .choices {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  gap: var(--spacing-200);
 }
 .fieldset__group legend {
   display: none;
@@ -295,7 +291,7 @@ fieldset {
 .metric,
 .imperial {
   display: none;
-  gap: 1rem;
+  gap: var(--spacing-200);
 }
 .imperial {
   grid-template-rows: repeat(2, 1fr);
@@ -303,14 +299,14 @@ fieldset {
 
 /* Hide or Show => Metric or Imperial unit */
 fieldset:has(input[name="unit"][value="metric"]:checked) ~ .metric,
-fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
+fieldset:has(input[name="unit"][value="imperial"]:checked) ~ .imperial {
   display: grid;
 }
 
 .form__group {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--spacing-100);
 }
 
 .form__group label {
@@ -324,7 +320,14 @@ fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
 
   display: flex;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: var(--clr-blue-300);
+}
+.input__item:has(.unit:focus-visible),
+.choice__custom input:focus-visible ~ .choice__label {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+  border-color: #005fcc;
+  box-shadow: 0 0 0 4px rgba(0, 95, 204, 0.25);
 }
 .input__item input {
   width: 100%;
@@ -345,32 +348,49 @@ fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
 .imperial__weight {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  gap: var(--spacing-200);
 }
 
 .input__item.imp {
   padding: 1.5rem;
 }
 /* BMI Result --------------------------------- */
-.result__container {
+.bmi__result.empty {
+  grid-template-columns: 1fr;
+}
+.bmi__result {
   padding: 2rem;
   background-color: var(--clr-blue-500);
-  border: 1px solid var(--clr-blue-500);
   border-radius: 1rem;
   color: var(--clr-white);
 
   display: grid;
-  gap: 1rem;
+  align-items: center;
+  gap: var(--spacing-300);
+}
+.bmi__value {
+  display: grid;
+  gap: var(--spacing-100);
+}
+.bmi__yourbmi {
+  font-size: var(--fs-64);
+  font-weight: var(--fw-semi-bold);
+  letter-spacing: -5%;
+  line-height: 110%;
+}
+.bmi__info {
+  font-size: var(--fs-14);
 }
 
-.result__title {
+.bmi__empty {
+  width: 100%;
+  /* grid-template-columns: 1fr; */
+}
+.bmi__welcome {
   font-size: var(--fs-24);
   font-weight: var(--fw-semi-bold);
   line-height: 29px;
   letter-spacing: -5%;
-}
-.result__description {
-  font-size: var(--fs-14);
 }
 
 /* *========================================
@@ -379,7 +399,7 @@ fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
 /* SECTION RESULT --------------------------- */
 .results {
   display: grid;
-  gap: 3rem;
+  gap: var(--spacing-600);
   margin-bottom: 4rem;
 }
 .results__text {
@@ -398,15 +418,15 @@ fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
 .tips {
   padding: 3rem 1.5rem;
   display: grid;
-  gap: 2.5rem;
+  gap: var(--spacing-500);
 }
 .tip {
   display: grid;
-  gap: 2rem;
+  gap: var(--spacing-500);
 }
 .tips__text {
   display: grid;
-  gap: 1.5rem;
+  gap: var(--spacing-300);
 }
 .tip__title {
   font-size: var(--fs-24);
@@ -433,7 +453,7 @@ fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
   padding: 5.125rem 1.5rem;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: var(--spacing-200);
 }
 .card {
   padding: 1.5rem;
@@ -449,7 +469,7 @@ fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
   color: var(--clr-blue-900);
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--spacing-200);
 }
 
 /* *================================================================*
@@ -465,17 +485,19 @@ fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
     padding: 2rem;
   }
   .hero__calcul form {
-    gap: 2rem;
+    gap: var(--spacing-400);
   }
   .metric {
     grid-template-columns: repeat(2, 1fr);
   }
   .metric,
   .imperial {
-    gap: 1.5rem;
+    gap: var(--spacing-300);
   }
-  .result__container {
-    border-radius: 1rem 10rem 10rem 1rem;
+  /* BMI Result --------------------------------- */
+  .bmi__result {
+    border-radius: 1rem 6rem 6rem 1rem;
+    grid-template-columns: repeat(2, 1fr);
   }
 
   /* SECTION YOUR RESULT --------------------------- */
@@ -483,12 +505,12 @@ fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
     margin-top: 5.5rem;
     grid-template-columns: 425px minmax(331px, max-content);
     align-items: center;
-    gap: 4.5rem;
+    gap: var(--spacing-900);
     transform: translateX(-78px);
   }
   .results__text {
     padding: 0;
-    gap: 0;
+    gap: var(--spacing-0);
   }
 
   /* SECTION TIPS --------------------------- */
@@ -502,14 +524,14 @@ fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
   .tip {
     grid-template-columns: auto 1fr;
     align-items: center;
-    gap: 2.5rem;
+    gap: var(--spacing-500);
   }
 
   /* SECTION BMI --------------------------- */
   .cards {
     padding-inline: 2.5rem;
     grid-template-columns: repeat(2, 1fr);
-    row-gap: 1.5rem;
+    row-gap: var(--spacing-300);
   }
   .card {
     padding: 2rem;
@@ -529,7 +551,7 @@ fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
   .hero {
     padding-top: 5.5rem;
     place-items: start;
-    gap: 1.5rem;
+    gap: var(--spacing-300);
   }
 
   /* Fond dégradé */
@@ -548,7 +570,7 @@ fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
   .hero__text-wrapper {
     grid-template-columns: repeat(2, 564px);
     justify-items: start;
-    gap: 2rem;
+    gap: var(--spacing-400);
   }
 
   /* Size logo */
@@ -560,8 +582,11 @@ fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
   /* Titre & Decription */
   .hero__text {
     text-align: start;
+    padding-top: 4.5rem;
     display: grid;
-    gap: 1.5rem;
+    align-self: start;
+
+    gap: var(--spacing-300);
   }
 
   .hero__title {
@@ -572,12 +597,12 @@ fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
   }
 
   .hero__calcul form {
-    gap: 2rem;
+    gap: var(--spacing-400);
   }
 
   .metric,
   .imperial {
-    gap: 1.5rem;
+    gap: var(--spacing-300);
   }
 
   /* SECTION YOUR RESULT --------------------------- */
@@ -587,7 +612,7 @@ fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
     transform: translateX(0);
     margin: 121px 0 86px;
     grid-template-columns: 564px 596px;
-    gap: 0;
+    gap: var(--spacing-0);
 
     background-image: url("../images/pattern-curved-line-left.svg");
     background-repeat: no-repeat;
@@ -619,7 +644,7 @@ fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
   .tip {
     grid-template-columns: 1fr;
     align-items: center;
-    gap: 2.5rem;
+    gap: var(--spacing-500);
   }
 
   /* SECTION BMI --------------------------- */
@@ -636,7 +661,7 @@ fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
     width: 72.5rem;
     height: 58.375rem;
     grid-template-rows: repeat(3, 1fr);
-    gap: 2rem;
+    gap: var(--spacing-400);
     margin: 0 auto;
 
     background-image: url("../images/pattern-curved-line-right.svg");
@@ -648,7 +673,7 @@ fieldset:has(input[name="unit"][value="imperiable"]:checked) ~ .imperial {
     padding: 2rem;
     background: white;
     border-radius: 16px;
-    box-shadow: 16px 12px 40px 0 rgbA(143, 174, 207, 0.5);
+    box-shadow: 16px 12px 40px 0 rgba(143, 174, 207, 0.5);
   }
   .gender {
     justify-self: end;
