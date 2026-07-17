@@ -75,7 +75,7 @@ function getBMICategory(bmi) {
 function getWelcomeHTML() {
   return `
     <p class="bmi__welcome">Welcome!</p>
-    <p>Enter your height and weight and you’ll see your BMI result here</p>
+    <p class="bmi__welcome-txt">Enter your height and weight and you’ll see your BMI result here</p>
   `;
 }
 

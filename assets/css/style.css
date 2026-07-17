@@ -393,6 +393,10 @@ fieldset:has(input[name="unit"][value="imperial"]:checked) ~ .imperial {
   letter-spacing: -5%;
 }
 
+.bmi__welcome-txt {
+  font-size: var(--fs-14);
+}
+
 /* *========================================
       * MAIN *
 *======================================== */
