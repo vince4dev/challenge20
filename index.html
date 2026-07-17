@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="./assets/css/style.css" />
 
     <!-- Javascript -->
-    <script src="./assets/js/script.js" defer></script>
+    <script src="./assets/js/bmi.js" defer></script>
 
     <title>Frontend Mentor | Body Mass Index Calculator</title>
   </head>
@@ -64,6 +64,7 @@
                         name="unit"
                         id="unit-metric"
                         value="metric"
+                        aria-label="metric unit"
                         checked
                       />
                       <span class="choice__label"></span>
@@ -78,6 +79,7 @@
                         name="unit"
                         id="unit-imperial"
                         value="imperial"
+                        aria-label="Imperial unit"
                       />
                       <span class="choice__label"></span>
                       Imperial
@@ -89,26 +91,26 @@
               <!-- Height / Weight Metric -->
               <section class="metric">
                 <div class="form__group">
-                  <label for="height">Height</label>
+                  <label for="height-cm">Height</label>
                   <div class="input__item">
                     <input
                       class="unit"
                       type="text"
-                      name="unit"
+                      name="value"
                       id="height-cm"
                       placeholder="0"
                       aria-label="Height in cm"
-                    />
+                    />z
                     <span>cm</span>
                   </div>
                 </div>
                 <div class="form__group">
-                  <label for="weight">Weight</label>
+                  <label for="weight-kg">Weight</label>
                   <div class="input__item">
                     <input
                       class="unit"
                       type="text"
-                      name="unit"
+                      name="value"
                       id="weight-kg"
                       placeholder="0"
                       aria-label="Weight in kg"
@@ -121,13 +123,13 @@
               <!-- Height / Weight Imperial -->
               <section class="imperial">
                 <div class="form__group">
-                  <label for="height">Height</label>
+                  <label for="height-ft">Height</label>
                   <div class="imperial__height">
                     <div class="input__item">
                       <input
                         class="unit"
                         type="text"
-                        name="unit"
+                        name="value"
                         id="height-ft"
                         placeholder="0"
                       />
@@ -137,7 +139,7 @@
                       <input
                         class="unit"
                         type="text"
-                        name="unit"
+                        name="value"
                         id="height-in"
                         placeholder="0"
                       />
@@ -147,13 +149,13 @@
                 </div>
 
                 <div class="form__group">
-                  <label for="weight">Weight</label>
+                  <label for="weight-st">Weight</label>
                   <div class="imperial__weight">
                     <div class="input__item">
                       <input
                         class="unit"
                         type="text"
-                        name="unit"
+                        name="value"
                         id="weight-st"
                         placeholder="0"
                       />
@@ -164,7 +166,7 @@
                       <input
                         class="unit"
                         type="text"
-                        name="unit"
+                        name="value"
                         id="weight-lbs"
                         placeholder="0"
                       />

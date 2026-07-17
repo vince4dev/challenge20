@@ -54,7 +54,7 @@ function getWeightInKg(unit, st, lbs, kg) {
 
 function formatIdealWeight(kg, unit) {
   if (unit === "metric") {
-    return `${Math.round(kg * 10) / 10}kgs`;
+    return `${Math.round(kg * 10) / 10}kg`;
   }
   const stones = Math.floor(kg / CONFIG.CONVERSIONS.ST_TO_KG);
   const pounds = Math.round(
@@ -166,7 +166,7 @@ document.body.addEventListener("input", (e) => {
 function init() {
   // Reset inputs
   Object.values(DOM).forEach((el) => {
-    if (el && el.tagName === "unit") el.value = "";
+    if (el && el.tagName === "input") el.value = "";
   });
 
   displayWelcomeMessage();
